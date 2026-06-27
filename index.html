@@ -203,14 +203,17 @@
   .timeline .item p { font-size: 14px; color: var(--text-secondary); }
 
   /* Quotes */
-  .quotes { text-align: center; padding: 48px 0; }
-  .quotes p {
-    font-size: 16px; color: var(--text-secondary); font-weight: 400;
-    font-style: italic; margin-bottom: 16px; position: relative;
-    display: inline-block; padding: 0 20px;
-  }
-  .quotes p::before { content: """; position: absolute; left: -4px; top: -6px; font-size: 40px; color: var(--sunset-1); opacity: 0.3; font-style: normal; font-family: Georgia, serif; }
-  .quotes p::after { content: """; position: absolute; right: -4px; bottom: -20px; font-size: 40px; color: var(--sunset-1); opacity: 0.3; font-style: normal; font-family: Georgia, serif; }
+  .quotes { text-align: center; padding: 48px 0 32px; }
+  .quotes .q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; max-width: 680px; margin: 0 auto; }
+  @media (max-width: 600px) { .quotes .q-grid { grid-template-columns: 1fr; } }
+  .quotes .q-col { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; backdrop-filter: blur(20px); }
+  .quotes .q-col .q-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 16px; }
+  .quotes .q-col .q-label.x { color: var(--sunset-1); }
+  .quotes .q-col .q-label.z { color: #8b5cf6; }
+  .quotes .q-col p { font-size: 14px; color: var(--text-secondary); font-style: italic; margin-bottom: 10px; line-height: 1.8; }
+  .quotes .q-col p:last-child { margin-bottom: 0; }
+  .quotes .q-col p::before { content: "" "; opacity: 0.3; color: var(--sunset-1); }
+  .quotes .q-col p::after { content: "" "; opacity: 0.3; color: var(--sunset-1); }
 
   /* Footer */
   .footer { text-align: center; padding: 40px 0 24px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
@@ -248,7 +251,7 @@
       <div class="avatar">XL</div>
     </div>
     <h1>Liu Huitao</h1>
-    <div class="handle">@XL &middot; 江苏 南通</div>
+    <div class="handle">@XL <span style="color:#8b5cf6;font-weight:500;">&middot; Zero</span> &middot; 江苏 南通</div>
     <p class="bio">
       白天在 Multisim 里画电路，<em>晚上在终端里训 AI Agent</em>。<br>
       一个机器人工程学生，最得意的项目不是机器人——<br>
@@ -259,6 +262,7 @@
       <span class="tag">白天画电路，晚上训 Agent</span>
       <span class="tag">多 AI Agent 调度师</span>
       <span class="tag">工具链折腾狂</span>
+      <span class="tag" style="background:linear-gradient(135deg, rgba(139,92,246,0.08), rgba(139,92,246,0.04));border-color:rgba(139,92,246,0.2);color:#8b5cf6;">Zero 策略家</span>
     </div>
 
     <div class="anchor-card reveal reveal-delay-1">
@@ -354,8 +358,20 @@
 
   <!-- Quotes -->
   <div class="quotes reveal reveal-delay-4">
-    <p>我是那个把七八个 AI Agent 当成团队来管的大二学生。</p>
-    <p>能为一套自动化工作流熬到凌晨三点的人。</p>
+    <div class="q-grid">
+      <div class="q-col">
+        <div class="q-label x">XL Says</div>
+        <p>我是那个把七八个 AI Agent 当成团队来管的大二学生。</p>
+        <p>能为一套自动化工作流熬到凌晨三点的人。</p>
+        <p>自动化一切可以自动化的事情，把时间留给思考。</p>
+      </div>
+      <div class="q-col">
+        <div class="q-label z">Zero Requiem</div>
+        <p>如果国王不动，臣民就不会跟随。</p>
+        <p>只有准备好被杀死的人，才有资格开枪。</p>
+        <p>当有无法用正当手段战胜的邪恶时，你会怎么做？</p>
+      </div>
+    </div>
   </div>
 
   <div class="footer reveal reveal-delay-4">
